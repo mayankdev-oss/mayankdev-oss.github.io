@@ -84,6 +84,50 @@ all('a[href="#download"]').forEach(link => link.onclick = event => {
   setup.showModal();
 });
 if (location.hash === '#download') setup.showModal();
+
+// Keep the direct GitHub download intact. The guide stays in the current tab.
+select('.actions .primary').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  setup.querySelector('.btn span').textContent = 'Download again · 47 MB';
+  setup.showModal();
+});
+
+const picker = select('#file');
+const result = select('#match');
+const choose = select('#choose');
+choose.onclick = () => picker.click();
+picker.onchange = async () => {
+  const file = picker.files[0];
+  if (!file) return;
+  picker.value = '';
+  choose.disabled = true;
+  result.dataset.state = 'waiting';
+  result.textContent = 'Checking on this device…';
+  try {
+    if (file.size > 100 * 1024 * 1024) {
+      result.dataset.state = 'error';
+      result.textContent = 'This file is too large for this release. Choose the 47 MB Kibi installer.';
+      return;
+    }
+    const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    const matches = hash === picker.dataset.sha256;
+    result.dataset.state = matches ? 'match' : 'error';
+    result.textContent = matches
+      ? 'Your file matches Kibi v0.2.0, Build 2.'
+      : 'This file doesn’t match Build 2. Don’t run it.';
+  } catch {
+    result.dataset.state = 'error';
+    result.textContent = 'Couldn’t read this file. Check the published checksum before continuing.';
+  } finally {
+    choose.disabled = false;
+  }
+};
+setup.addEventListener('close', () => {
+  result.textContent = '';
+  setup.querySelector('details').open = false;
+  setup.querySelector('.btn span').textContent = 'Download for Windows · 47 MB';
+});
 all('dialog').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = event => {

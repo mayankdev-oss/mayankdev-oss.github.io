@@ -117,7 +117,31 @@ dialog::backdrop{background:#101a12ba;backdrop-filter:blur(7px)}
 .caption div{margin-right:auto}
 .caption h3{font-size:21px;margin:0 0 4px}
 .caption p{font-size:15px;line-height:1.45}
-#download{width:min(94vw,530px);padding:26px 32px 34px}
+.specs span{font-weight:650;color:var(--pine);text-decoration:underline;text-underline-offset:3px}
+#download{width:min(94vw,554px);padding:25px 30px 28px}
+#download .dialog-top{color:var(--pine);font-size:14px;gap:9px}
+#download em{color:var(--leaf)}
+#download h2{letter-spacing:-.045em}
+#download .install-guide{border-radius:20px;background:#eef2e4;padding:20px;margin-top:18px}
+.guide-step{display:flex;align-items:flex-start;gap:13px}
+.guide-step+ .guide-step{border-top:1px solid #cedac2;padding-top:16px;margin-top:17px}
+.guide-step>span{display:grid;place-items:center;flex:none;border-radius:50%;font-weight:600;background:var(--pine);color:white;font-size:14px;width:26px;height:26px}
+.guide-step h3{display:flex;align-items:center;gap:9px;font-size:18px;margin:2px 0 5px;letter-spacing:-.02em}
+.guide-step h3 svg{width:18px;color:var(--leaf)}
+#download .guide-step p{font-size:14px;line-height:1.5}
+.file-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin-top:12px}
+.file-row small{font-size:12px;color:#485840}
+#choose{display:inline-flex;align-items:center;gap:6px;border:1px solid #b8c6a9;background:var(--paper);color:var(--pine);font-size:14px;font-weight:650;border-radius:22px;padding:8px 14px}
+#choose:hover{background:white}
+#choose:disabled{opacity:.6;cursor:wait}
+#match:empty{display:none}
+#match{margin-top:10px;font-weight:600;color:var(--pine)}
+#match[data-state=error]{color:#982817}
+#download summary{font-size:15px;letter-spacing:0;padding:18px 0}
+#download details p{padding:6px 0 0}
+#download .btn{font-size:15px;height:50px}
+#download dl{margin:8px 0 0}
+#download dl div:last-child{border:0}
 #download h2{font-size:38px;margin:20px 0 14px}
 #download p,#download dl{font-size:15px}
 #download p a{text-decoration:underline}
@@ -210,7 +234,16 @@ dd{font-weight:650;white-space:nowrap}
   .prev{justify-self:end}
   dialog,#download{padding:15px;border-radius:18px}
   #download dl{font-size:14px}
-  #download h2{font-size:33px}
+  #download h2{font-size:clamp(26px,7.8vw,33px);margin:15px 0 10px}
+  #download .install-guide{padding:15px 12px}
+  #download .guide-step{gap:9px}
+  #download .guide-step h3{font-size:16px;gap:6px}
+  #download .btn{font-size:14px;padding-inline:10px;margin-top:16px}
+  #download .guide-step>span{width:22px;height:22px;font-size:12px}
+  #download .file-row{gap:6px 9px}
+  #download .file-row small{font-size:11px}
+  #download p{font-size:14px}
+  .specs{gap:6px;font-size:11.5px}
 }
 @media(max-width:430px){
   .pitch{width:95%;padding-top:42px}
@@ -231,7 +264,7 @@ dd{font-weight:650;white-space:nowrap}
   .contact{gap:5px}
   .contact .circle{width:40px;height:40px}
   .actions .btn{font-size:12px;padding-inline:10px;gap:6px}
-  .specs{font-size:11px;gap:6px}
+  .specs{font-size:10.5px;gap:4px}
   .switch button{padding-inline:8px}
   .setup{font-size:14px}
   .flow small,.flow span{font-size:10px}
