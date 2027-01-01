@@ -2,7 +2,7 @@
 
 The static product site for Kibi on Windows. This repository contains the website, illustrated hero and app screenshots. The application source is private. For source access or collaboration, email mayankjoshi283@outlook.com.
 
-[Windows installer and SHA-256 checksum](https://github.com/mayankdev-oss/mayankdev-oss.github.io/releases/tag/v0.2.0)
+[Windows installer and SHA-256 checksum](https://github.com/mayankdev-oss/mayankdev-oss.github.io/releases/latest)
 
 ## Preview
 
@@ -14,7 +14,7 @@ Cloudflare Workers Static Assets serves `meownk.me`. A Worker passes unmatched p
 
 To release a change, push the tested website to `main` and run `npx wrangler deploy` from this directory with access to the Cloudflare zone. Wrangler runs `node build.mjs` to copy only the website files into `dist/`. Pushing to GitHub alone updates the fallback.
 
-When updating the app release, verify the installer and checksum first. Publish only those two files as release assets here, then update the version, sizes, download links and the file picker’s data-bytes and data-sha256 attributes in index.html.
+When updating the app release, verify the installer and checksum first. Publish only those two files as release assets here, then update the version, sizes and the file picker’s data-bytes and data-sha256 attributes in index.html. The download links follow the latest public GitHub release.
 
 ## Credits
 

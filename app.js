@@ -85,10 +85,9 @@ all('a[href="#download"]').forEach(link => link.onclick = event => {
 });
 if (location.hash === '#download') setup.showModal();
 
-// Keep the direct GitHub download intact. The guide stays in the current tab.
+// Keep the setup guide available while GitHub opens in a new tab.
 select('.actions .primary').addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  select('#download-label').textContent = 'Download again';
   setup.showModal();
 });
 
@@ -127,7 +126,6 @@ picker.onchange = async () => {
 setup.addEventListener('close', () => {
   result.textContent = '';
   setup.querySelector('details').open = false;
-  select('#download-label').textContent = 'Download for Windows';
 });
 all('dialog').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close();
