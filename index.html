@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kibi — Offline AI Study Companion for CS Students | meownk.me</title>
+    <meta
+      name="description"
+      content="Offline desktop study companion built on Rust and Qwen3.5-2B distilled from DeepSeek-V4.1-Flash-1214. Built-in PYQs, deterministic CS solvers, hybrid PDF/OCR search, and offline English/Hindi voice calls."
+    />
+    <meta property="og:title" content="Kibi v0.2.0 — Offline AI Study Companion" />
+    <meta
+      property="og:description"
+      content="Zero cloud lock-in. 29 MB Windows setup, built-in PYQ Explorer, viva examiners, deterministic CS solvers, and offline desktop voice calls."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://meownk.me/" />
+    <link rel="icon" type="image/svg+xml" href="assets/kibi.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-audience="student">
+    <div class="page">
+      <header class="header">
+        <a class="pill logo" href="#top" aria-label="Kibi home">
+          <img src="assets/kibi.svg" alt="Kibi logo" />
+          <span>kibi</span>
+          <span class="logo-tag">v0.2.0</span>
+        </a>
+
+        <button
+          type="button"
+          class="burger"
+          id="burger-btn"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <nav class="pill nav" id="main-nav" data-open="false" aria-label="Primary">
+          <a href="#screens">Screens</a>
+          <a href="#benefits">Benefits</a>
+          <a href="#brain">Under the hood</a>
+          <a href="#download">Windows Release</a>
+          <a href="#collaborate">Collaborate</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="audience-switch" role="group" aria-label="Explanation mode">
+            <button type="button" data-set-audience="student" aria-pressed="true">For Students</button>
+            <button type="button" data-set-audience="builder" aria-pressed="false">For CS Builders</button>
+          </div>
+          <a
+            class="gold"
+            href="https://github.com/mayankdev-oss/kibi/releases/download/v0.2.0/Kibi-0.2.0-x64-Setup.exe"
+          >
+            Download v0.2.0
+          </a>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- Hero -->
+        <section class="hero" id="hero-section">
+          <div class="light" aria-hidden="true">
+            <canvas></canvas>
+          </div>
+
+          <div class="ring" id="hero-ring" data-open="false" data-ring>
+            <span class="ring-route" id="ring-route"></span>
+            <p id="ring-answer" aria-live="polite"></p>
+          </div>
+
+          <div class="hero-badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span>100% Offline Desktop App · Windows x64 · MIT / Open Weights</span>
+          </div>
+
+          <h1>Study deep, ask <em>offline</em>, ace your exams.</h1>
+
+          <p class="lead student-only">
+            No more hunting across messy Drive folders, freezing before vivas, or waiting on cloud limits. Kibi brings past exam papers, note search, step-verified CS solvers, and live desktop voice calls straight to your Windows laptop.
+          </p>
+          <p class="lead builder-only">
+            A local-first Rust &amp; Tauri 2 study harness powered by Qwen3.5-2B distilled from DeepSeek-V4.1-Flash-1214 — paired with a ~2 µs intent router, 10 deterministic Rust CS solvers, CPU-only EmbeddingGemma-300M RAG, and TinyASR + Supertonic-3 voice.
+          </p>
+
+          <div class="hero-cta-row">
+            <a
+              class="gold"
+              href="https://github.com/mayankdev-oss/kibi/releases/download/v0.2.0/Kibi-0.2.0-x64-Setup.exe"
+            >
+              Download Windows Installer (29 MB)
+            </a>
+            <a class="ghost-btn" href="https://github.com/mayankdev-oss/kibi" target="_blank" rel="noreferrer">
+              View Source on GitHub
+            </a>
+          </div>
+
+          <form class="ask" id="hero-ask-form" autocomplete="off">
+            <label class="sr" for="hero-ask-input">Try Kibi's local router</label>
+            <input
+              id="hero-ask-input"
+              type="text"
+              maxlength="100"
+              placeholder="Try a prompt to see Kibi's router & solvers in action…"
+            />
+            <button type="submit" aria-label="Test prompt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="tries" role="group" aria-label="Sample prompts">
+            <button type="button" data-sample="Find GCD of 270 and 192">Find GCD of 270 and 192</button>
+            <button type="button" data-sample="Explain deadlock for 5 marks">Explain deadlock for 5 marks</button>
+            <button type="button" data-sample="Take my viva on DBMS">Take my viva on DBMS</button>
+            <button type="button" data-sample="Integrate x² sin(x)">Integrate x² sin(x)</button>
+          </div>
+        </section>
+
+        <!-- Screenshots Showcase -->
+        <section class="section" id="screens">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Inside Kibi v0.2.0</span>
+              <h2>Every study workflow in one calm desk.</h2>
+            </div>
+            <p class="section-sub">
+              Explore live screens from the shipped Windows app — from hardware-aware first-run setup to PYQ attachment, mock vivas, and offline voice calls.
+            </p>
+          </div>
+
+          <div class="screens-wrap">
+            <div class="screen-tabs" role="tablist" aria-label="Application screens">
+              <button type="button" role="tab" aria-selected="true" data-screen="home">Chat Home</button>
+              <button type="button" role="tab" aria-selected="false" data-screen="setup">First-Time Setup</button>
+              <button type="button" role="tab" aria-selected="false" data-screen="pyq">PYQ Explorer</button>
+              <button type="button" role="tab" aria-selected="false" data-screen="viva">Viva Practice</button>
+              <button type="button" role="tab" aria-selected="false" data-screen="voice">Live Voice Call</button>
+            </div>
+
+            <div class="screen-stage">
+              <div class="screen-frame">
+                <img
+                  id="screen-img"
+                  src="assets/chat-home.png"
+                  alt="Kibi Chat Home desktop interface"
+                  width="1268"
+                  height="800"
+                />
+              </div>
+              <div class="screen-info">
+                <h3 id="screen-title">Ask anything, attach PDFs, or switch to voice</h3>
+                <p id="screen-desc">
+                  Start clean in normal chat, drag in textbook PDFs, lecture slides, or scanned handwritten pages, or launch Viva and live voice right from the composer bar.
+                </p>
+                <ul class="screen-points" id="screen-points">
+                  <li>Zero cloud account or API key required once packs finish installing</li>
+                  <li>Attach digital PDFs, scanned notes (Windows OCR), PPTX slides, or audio</li>
+                  <li>Instant local search across every saved chat and uploaded document</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8 Core Benefits -->
+        <section class="section benefits-section" id="benefits">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Why Kibi</span>
+              <h2>Eight problems solved without touching the cloud.</h2>
+            </div>
+            <p class="section-sub">
+              Use the <strong>For Students / For CS Builders</strong> switch in the top bar (or read straight through) to see both everyday benefits and engineering internals.
+            </p>
+          </div>
+
+          <div class="benefits-grid">
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">01</span>
+                <span class="benefit-pill">Built-in PYQ Explorer</span>
+              </div>
+              <h3>Tired of hunting and uploading PYQs? Open past papers in two clicks.</h3>
+              <p>
+                Skip scouring endless WhatsApp groups and broken Drive links. Pick your course, branch, and semester right inside Kibi to browse multi-year Mid-Sem and End-Sem Markdown papers — cached cleanly offline after your first click.
+              </p>
+              <div class="builder-note">
+                Rust catalog + digest-verified Markdown bundles cached under materials.sqlite/pyqs with question-level Q4(b) span isolation.
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">02</span>
+                <span class="benefit-pill">Viva Simulator</span>
+              </div>
+              <h3>Beat viva anxiety before you walk into the lab.</h3>
+              <p>
+                Feeling underconfident before oral exams? Pick your examiner — Mira (gentle hints), Ren (probing "why" follow-ups), or Prof. Sen (strict formal grading) — practice with Easy, Standard, or Hard questions, and review exactly what to sharpen.
+              </p>
+              <div class="builder-note">
+                Independent Rust claim verification checks numeric steps, FIFO/LRU/LFU sequences, and rubric omissions without sycophancy.
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">03</span>
+                <span class="benefit-pill">Desktop Voice Pipeline</span>
+              </div>
+              <h3>Talk through tough topics on a live desktop call — zero internet needed.</h3>
+              <p>
+                Have natural English or Hindi voice conversations straight from your laptop with hands-free mic listening, instant interruption handling, mute/pause controls, and expandable transcripts — completely private on your desk.
+              </p>
+              <div class="builder-note">
+                CPAL audio + Silero VAD + pure-Rust INT4 TinyASR (EN/HI) + Supertonic-3 INT8 TTS via sherpa-onnx (opt-in Whisper Hinglish).
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">04</span>
+                <span class="benefit-pill">Laptop Friendly</span>
+              </div>
+              <h3>Gentle on RAM, GPU VRAM, and everyday student hardware.</h3>
+              <p>
+                No monster workstation needed. Kibi fits cleanly alongside your IDE and browser, runs fast on GPUs with 2+ GB VRAM, falls back gracefully to CPU-only laptops, and keeps background indexing light and quiet.
+              </p>
+              <div class="builder-note">
+                EmbeddingGemma-300M runs strictly CPU-only (0 MiB GPU VRAM, 224 ms batch embed) and pauses Pass-2 backfill while voice calls are live.
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">05</span>
+                <div class="benefit-logos" aria-label="Qwen3.5 and DeepSeek logos">
+                  <img src="assets/deepseek-color.svg" alt="DeepSeek logo" title="Distilled from DeepSeek-V4.1-Flash-1214" />
+                  <img src="assets/qwen-color.svg" alt="Qwen logo" title="Qwen3.5-2B CS-Undergrad fine-tune" />
+                </div>
+              </div>
+              <h3>Under the hood: Qwen3.5-2B distilled from DeepSeek-V4.1-Flash-1214.</h3>
+              <p>
+                Instead of a bloated generic chatbot, Kibi runs a focused 2-billion-parameter specialist fine-tuned on NVIDIA A100 GPUs over engineering CS textbooks, handwritten/lecture notes, and exam PYQs — distilled from DeepSeek-V4.1-Flash-1214.
+              </p>
+              <div class="builder-note">
+                11K+ curated SFT + DPO distillation dataset covering exam mark rubrics, TTS-clean voice tutoring, verified derivations, and context abstention.
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">06</span>
+                <span class="benefit-pill">Verified Tool Calling</span>
+              </div>
+              <h3>Exact tool calling — math and CS algorithms never rely on guesswork.</h3>
+              <p>
+                Language models often slip up on binary traces, K-maps, or calculus. Whenever a problem is mechanical calculation, Kibi invokes built-in deterministic calculators and renders verified tables and steps instead of inventing numbers.
+              </p>
+              <div class="builder-note">
+                10 Rust solvers + bounded paper engines (Booth, restoring division, cache, pipelines, recurrence, COCOMO, VLSM, DDA) + isolated SymPy worker.
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">07</span>
+                <span class="benefit-pill">Custom Intent Router</span>
+              </div>
+              <h3>A microsecond intent router that knows when to chat, search, code, or calculate.</h3>
+              <p>
+                No endless mode toggles. Just type naturally — whether you ask for a Python snippet, a 10-mark exam answer from your notes, or a viva quiz — and Kibi routes every single turn to the right pipeline instantly.
+              </p>
+              <div class="builder-note">
+                Zero-LLM Rust classifier achieves 498/500 benchmark accuracy at ~1.3 µs median latency with Hinglish &amp; follow-up scope safety guards.
+              </div>
+            </article>
+
+            <article class="benefit-card">
+              <div class="benefit-top">
+                <span class="benefit-num">08</span>
+                <span class="benefit-pill">Rust + One-Time Setup</span>
+              </div>
+              <h3>Custom Rust harness with a single-click Windows installer.</h3>
+              <p>
+                No Python environment headaches, CUDA flags, or terminal scripts required to get started. Download the ~29 MB installer once; Kibi detects your hardware, resumes interrupted downloads cleanly, and verifies every byte.
+              </p>
+              <div class="builder-note">
+                Tauri 2 + Rust + PDFium + clamped Windows OCR + SQLite WAL/FTS5 + Windows Job Objects + resumable SHA-256 verified setup pipeline.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Under the Hood Architecture -->
+        <section class="section" id="brain">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Under the hood</span>
+              <h2>Built for builders. Explained for everyone.</h2>
+            </div>
+            <p class="section-sub">
+              How Kibi squeezes large-model exam clarity and zero-hallucination problem solving into a 1.46 GB file on your laptop.
+            </p>
+          </div>
+
+          <div class="brain-panel">
+            <div class="plain-callout">
+              <strong>In plain English</strong>
+              <p>
+                Think of <strong>DeepSeek-V4.1-Flash-1214</strong> as the university professor who wrote thousands of textbook-grounded model answers, worked derivations, and viva drills — and <strong>Qwen3.5-2B</strong> as the compact specialist trained on an NVIDIA A100 GPU to carry those skills straight into your laptop via a fast Rust engine.
+              </p>
+            </div>
+
+            <div class="pipeline">
+              <div class="pipe-card">
+                <div class="pipe-head">
+                  <img src="assets/deepseek-color.svg" alt="DeepSeek-V4.1-Flash-1214 logo" />
+                  <div>
+                    <span class="pipe-role">01 · Teacher Model</span>
+                    <h3>DeepSeek-V4.1-Flash-1214</h3>
+                  </div>
+                </div>
+                <p>
+                  Distilled domain books, university syllabus notes, and past exam papers into strict mark-adaptive rubrics (2M / 5M / 10M), voice-clean explanations, and weak-context abstentions.
+                </p>
+                <div class="pipe-specs">
+                  <span>SFT + DPO</span>
+                  <span>Strict Citations</span>
+                  <span>Zero-TTS Leaks</span>
+                </div>
+              </div>
+
+              <div class="pipe-card">
+                <div class="pipe-head">
+                  <img src="assets/qwen-color.svg" alt="Qwen3.5-2B logo" />
+                  <div>
+                    <span class="pipe-role">02 · Distilled Student</span>
+                    <h3>Qwen3.5-2B CS-Undergrad</h3>
+                  </div>
+                </div>
+                <p>
+                  Trained on A100 GPUs and quantized cleanly to <code>Q5_K_M</code> (1.46 GB). Runs locally via <code>llama.cpp b13852</code> on CUDA 12.4 GPUs or ordinary multi-core CPUs.
+                </p>
+                <div class="pipe-specs">
+                  <span>A100 Fine-Tune</span>
+                  <span>Q5_K_M · 1.46 GB</span>
+                  <span>CUDA / CPU</span>
+                </div>
+              </div>
+
+              <div class="pipe-card">
+                <div class="pipe-head">
+                  <img class="dark-icon" src="assets/kibi.svg" alt="Kibi Rust Harness logo" />
+                  <div>
+                    <span class="pipe-role">03 · Rust Runtime Harness</span>
+                    <h3>Router + Hybrid RAG + Voice</h3>
+                  </div>
+                </div>
+                <p>
+                  Routes queries in microseconds, combines FTS5 BM25 with CPU-only <code>EmbeddingGemma-300M</code> semantic vectors, extracts scanned PDFs via PDFium + Windows OCR, and runs TinyASR + Supertonic-3 locally.
+                </p>
+                <div class="pipe-specs">
+                  <span>~1.3 µs Router</span>
+                  <span>0 MiB RAG VRAM</span>
+                  <span>TinyASR + Supertonic</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="solver-strip">
+              <div>
+                <h4>Deterministic Tool Calling &amp; Bounded Paper Solvers</h4>
+                <p>
+                  When a prompt triggers exact math or systems arithmetic, Rust intercepts or executes a verified tool call instead of risking LLM arithmetic drift.
+                </p>
+              </div>
+              <div class="solver-tags" aria-label="Supported deterministic solvers">
+                <code>euclid_gcd</code>
+                <code>postfix_convert</code>
+                <code>booth_multiply</code>
+                <code>base_convert</code>
+                <code>ipv4_subnet</code>
+                <code>page_replace</code>
+                <code>cpu_schedule</code>
+                <code>bankers_algo</code>
+                <code>normal_form</code>
+                <code>boolean_minimize</code>
+                <code>math_eval (SymPy)</code>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Windows Release v0.2.0 -->
+        <section class="section" id="download">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Windows Release · v0.2.0</span>
+              <h2>One lightweight installer. Everything else resumes itself.</h2>
+            </div>
+            <p class="section-sub">
+              Ship a ~29 MB setup binary, let Kibi inspect your GPU/RAM, and pull verified runtime packs straight from GitHub &amp; Hugging Face.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <div>
+              <div class="size-hero">
+                <strong>29</strong>
+                <span>MB</span>
+              </div>
+              <p class="size-caption">
+                Per-user Windows 10/11 (x64) NSIS installer (<code>30,491,164</code> bytes). Resumes interrupted first-run downloads via <code>.part</code> checkpoints and checks every SHA-256 digest before installing.
+              </p>
+
+              <div class="dl-actions">
+                <a
+                  class="gold"
+                  href="https://github.com/mayankdev-oss/kibi/releases/download/v0.2.0/Kibi-0.2.0-x64-Setup.exe"
+                >
+                  Download Kibi-0.2.0-x64-Setup.exe
+                </a>
+                <a
+                  class="ghost-btn"
+                  href="https://github.com/mayankdev-oss/kibi/releases/tag/v0.2.0"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Release Notes &amp; Checksum
+                </a>
+              </div>
+
+              <div class="sha-box">
+                <code id="sha-value">4c0cd2b0af393cc0dd19b27e010a5c691c4433214644eb073c53cc0f611f405b</code>
+                <button type="button" class="copy-btn" data-copy="4c0cd2b0af393cc0dd19b27e010a5c691c4433214644eb073c53cc0f611f405b">
+                  Copy SHA-256
+                </button>
+              </div>
+              <p class="smartscreen-note">
+                Currently unsigned: if Windows SmartScreen prompts on launch, choose <strong>More info</strong> &rarr; <strong>Run anyway</strong>.
+              </p>
+            </div>
+
+            <div class="pack-list" aria-label="First-run downloaded packs">
+              <div class="pack-row">
+                <div>
+                  <strong>Qwen3.5-2B CS-Undergrad (Q5_K_M)</strong>
+                  <small>Fine-tuned CS model from meownk/Qwen3.5-2B-CS-Undergrad-GGUF</small>
+                </div>
+                <span class="pack-size">1.46 GB</span>
+              </div>
+              <div class="pack-row">
+                <div>
+                  <strong>llama.cpp b13852 Runtime</strong>
+                  <small>Auto-selects CUDA 12.4 (&ge; 2 GiB VRAM) or lightweight CPU fallback</small>
+                </div>
+                <span class="pack-size">784.6 MB / 27.8 MB</span>
+              </div>
+              <div class="pack-row">
+                <div>
+                  <strong>Semantic Search (EmbeddingGemma-300M Q8)</strong>
+                  <small>Strict CPU-only hybrid search vectors for your uploaded PDFs &amp; notes</small>
+                </div>
+                <span class="pack-size">333.6 MB</span>
+              </div>
+              <div class="pack-row">
+                <div>
+                  <strong>Offline Voice Pack (Optional in Audio Settings)</strong>
+                  <small>TinyASR English &amp; Hindi + Supertonic-3 INT8 TTS + Silero VAD</small>
+                </div>
+                <span class="pack-size">196.6 MB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="smartscreen-card" id="smartscreen">
+            <div>
+              <span class="eyebrow">Windows SmartScreen Heads-Up</span>
+              <h3>Windows pops a blue box? Don’t panic — just hit Run anyway.</h3>
+              <p>
+                Microsoft warns on every indie open-source app that doesn’t pay hundreds of dollars a year for a corporate signing certificate. Kibi’s code is 100% public on GitHub and every byte matches the SHA-256 above — click <strong>More info</strong> &rarr; <strong>Run anyway</strong> and you’re straight into setup.
+              </p>
+            </div>
+            <div class="smartscreen-shot">
+              <img
+                src="assets/smartscreen.png"
+                alt="Windows protected your PC SmartScreen dialog with arrow pointing to Run anyway"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Glowing Horizon Collaboration & Footer -->
+      <footer class="footer" id="collaborate">
+        <div class="collab">
+          <span class="eyebrow">Open for Collaborators</span>
+          <h2>Still pushing the limits.</h2>
+          <p>
+            Want to help push small local study models, Rust CS solvers, multimodal diagram understanding, or Linux/macOS packaging further? Reach out directly.
+          </p>
+          <div class="collab-actions">
+            <a class="gold" href="mailto:mayankjos283@outlook.com?subject=Collaborating%20on%20Kibi">
+              Email mayankjos283@outlook.com
+            </a>
+            <button type="button" class="ghost-btn" data-copy="mayankjos283@outlook.com">
+              Copy Email Address
+            </button>
+          </div>
+        </div>
+
+        <div class="foot">
+          <a class="logo" href="#top" style="padding: 0">
+            <img src="assets/kibi.svg" alt="Kibi logo" />
+            <span>kibi · meownk.me</span>
+          </a>
+
+          <nav aria-label="Footer">
+            <a href="https://github.com/mayankdev-oss/kibi" target="_blank" rel="noreferrer">GitHub Repo</a>
+            <a href="https://github.com/mayankdev-oss/kibi/releases/tag/v0.2.0" target="_blank" rel="noreferrer">Windows v0.2.0</a>
+            <a href="https://huggingface.co/meownk/Qwen3.5-2B-CS-Undergrad-GGUF" target="_blank" rel="noreferrer">Model Weights</a>
+            <a href="mailto:mayankjos283@outlook.com">Contact</a>
+          </nav>
+
+          <p class="foot-right">
+            UI layout adapted from
+            <a href="https://github.com/poyrazavsever/copy-any-ui/tree/main/blocks/ai" target="_blank" rel="noreferrer">copy-any-ui</a>
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="light.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
