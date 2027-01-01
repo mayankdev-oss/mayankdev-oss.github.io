@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" as="image" href="assets/kibi-campus.webp">
   <link rel="preload" as="font" href="assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=e26f1f9e27">
+  <link rel="stylesheet" href="styles.css?v=limits-1">
   <script defer src="app.js?v=latest-release-1"></script>
 </head>
 <body>
@@ -104,6 +104,7 @@
           <a href="#top">Overview</a>
           <a href="#benefits">Benefits</a>
           <a href="#brain">Under the hood</a>
+          <a href="#limitations">Limitations</a>
           <a href="#collaborate">Collaborate</a>
         </nav>
         <div class="tools">
@@ -202,11 +203,49 @@
         <a class="text-link setup" href="#download"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Windows setup &amp; download sizes <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
       </div>
     </section>
+    <section id="limitations" class="section wrap" aria-labelledby="limits-title">
+      <div class="limits-intro">
+        <p class="version">Kibi v0.2.0 · Qwen3.5-2B · Q5_K_M</p>
+        <h2 id="limits-title">Where Kibi can<br> <em>go wrong.</em></h2>
+        <p>Kibi can sound confident and still make up an answer. Here are five situations where it’s worth checking the steps or the source.</p>
+        <div class="study-tip">
+          <svg class="icon" aria-hidden="true"><use href="#graduation-cap"/></svg>
+          <div>
+            <h3>Studying for an exam?</h3>
+            <p>Attach 1–2 clear, relevant files and turn on <strong>Use only the attached material</strong>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="limits-list">
+        <details open>
+          <summary><span class="number">01</span>Multi-step maths and proofs</summary>
+          <p>If Kibi can’t use a Rust solver or SymPy, it may skip steps or invent numbers. Check each step of a proof, a shortest-path calculation or a dynamic programming table against a worked example.</p>
+        </details>
+        <details>
+          <summary><span class="number">02</span>Diagrams and scanned pages</summary>
+          <p>Chat only reads extracted text. It can’t see circuit connections or arrows in a diagram, and scans can turn x² into x2. Describe the figure and type out important symbols.</p>
+        </details>
+        <details>
+          <summary><span class="number">03</span>Notes from different subjects</summary>
+          <p>Ask about “normalisation” and Kibi might pull from machine learning notes when you meant databases. This build searches your personal library without a bundled notes index. Name the subject and attach the right PDF.</p>
+        </details>
+        <details>
+          <summary><span class="number">04</span>Exact facts and obscure APIs</summary>
+          <p>Without a source, Kibi can invent a chip pin number, an API flag or a syllabus unit. Check precise or recent details in the official documentation or your course notes.</p>
+        </details>
+        <details>
+          <summary><span class="number">05</span>Long chats and vivas</summary>
+          <p>Kibi sees only the last <strong>8 messages</strong> of chat history and the first <strong>320 characters</strong> of each. Repeat key details. In a viva without notes, Kibi may agree with a wrong answer, so check its feedback against your textbook.</p>
+        </details>
+      </div>
+      <p class="best-use"><strong>Where Kibi works best</strong> <span>Core CS concepts, coding practice, voice calls, calculations handled by solvers and exam questions based on your attached notes.</span></p>
+    </section>
     <section id="collaborate" aria-labelledby="join">
       <div class="wrap">
         <img src="assets/kibi.svg" alt="" width="58" height="58">
-        <h2 id="join">Build Kibi with us.</h2>
-        <p>We’re looking for collaborators to push offline tutoring further.<br> Have an idea for Kibi? Get in touch.</p>
+        <h2 id="join">Build Kibi with me.</h2>
+        <p>I’m looking for contributors to push the limits of local AI. Want to help Kibi read diagrams, check proofs or remember more of a viva?</p>
+        <p class="compute">I’ll cover the compute for Kibi experiments.</p>
         <div class="contact">
           <a class="btn" href="mailto:mayankjoshi283@outlook.com?subject=Collaborating%20on%20Kibi">mayankjoshi283@outlook.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           <button class="circle" id="copy-email" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><svg class="icon" aria-hidden="true"><use href="#check"/></svg></button>
