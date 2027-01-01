@@ -142,6 +142,8 @@ dialog::backdrop{background:#101a12ba;backdrop-filter:blur(7px)}
 #download .btn{font-size:15px;height:50px}
 #download dl{margin:8px 0 0}
 #download dl div:last-child{border:0}
+.fingerprint{padding:12px 14px;background:#eef2e4;border-radius:12px;color:var(--pine);font-size:13px;font-weight:600;margin:8px 0 16px}
+#sha256{display:block;margin-top:5px;font-size:13px;font-weight:400;overflow-wrap:anywhere;user-select:all}
 #download h2{font-size:38px;margin:20px 0 14px}
 #download p,#download dl{font-size:15px}
 #download p a{text-decoration:underline}

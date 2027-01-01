@@ -88,11 +88,12 @@ if (location.hash === '#download') setup.showModal();
 // Keep the direct GitHub download intact. The guide stays in the current tab.
 select('.actions .primary').addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  setup.querySelector('.btn span').textContent = 'Download again · 47 MB';
+  select('#download-label').textContent = 'Download again';
   setup.showModal();
 });
 
 const picker = select('#file');
+select('#sha256').textContent = picker.dataset.sha256;
 const result = select('#match');
 const choose = select('#choose');
 choose.onclick = () => picker.click();
@@ -104,9 +105,9 @@ picker.onchange = async () => {
   result.dataset.state = 'waiting';
   result.textContent = 'Checking on this device…';
   try {
-    if (file.size > 100 * 1024 * 1024) {
+    if (file.size !== Number(picker.dataset.bytes)) {
       result.dataset.state = 'error';
-      result.textContent = 'This file is too large for this release. Choose the 47 MB Kibi installer.';
+      result.textContent = 'The file size differs from this release. Download the current installer before continuing.';
       return;
     }
     const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
@@ -114,8 +115,8 @@ picker.onchange = async () => {
     const matches = hash === picker.dataset.sha256;
     result.dataset.state = matches ? 'match' : 'error';
     result.textContent = matches
-      ? 'Your file matches Kibi v0.2.0, Build 2.'
-      : 'This file doesn’t match Build 2. Don’t run it.';
+      ? 'Your file matches the current Kibi v0.2.0 installer.'
+      : 'This file doesn’t match the current installer. Don’t run it.';
   } catch {
     result.dataset.state = 'error';
     result.textContent = 'Couldn’t read this file. Check the published checksum before continuing.';
@@ -126,7 +127,7 @@ picker.onchange = async () => {
 setup.addEventListener('close', () => {
   result.textContent = '';
   setup.querySelector('details').open = false;
-  setup.querySelector('.btn span').textContent = 'Download for Windows · 47 MB';
+  select('#download-label').textContent = 'Download for Windows';
 });
 all('dialog').forEach(dialog => {
   dialog.querySelector('.close').onclick = () => dialog.close();
